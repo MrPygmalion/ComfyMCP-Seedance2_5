@@ -1,0 +1,640 @@
+{
+  "id": "183969e6-818c-4684-96b4-eb50d8d2d450",
+  "revision": 0,
+  "last_node_id": 798,
+  "last_link_id": 1987,
+  "nodes": [
+    {
+      "id": 771,
+      "type": "SaveText",
+      "pos": [
+        3440,
+        -210
+      ],
+      "size": [
+        480,
+        230
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1962
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveText"
+      },
+      "widgets_values": [
+        "Seedance2.5_draft_task_id_%year%_%month%_%day%",
+        "txt"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Seedance2.5_draft_task_id_%year%_%month%_%day%",
+        "format": "txt"
+      }
+    },
+    {
+      "id": 774,
+      "type": "ByteDance2DraftToFinalVideoNode",
+      "pos": [
+        2960,
+        450
+      ],
+      "size": [
+        400,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 4,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1947
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ByteDance2DraftToFinalVideoNode"
+      },
+      "widgets_values": [
+        "",
+        false
+      ],
+      "widgets_values_named": {
+        "draft_task_id": "",
+        "watermark": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 775,
+      "type": "SaveVideo",
+      "pos": [
+        3390,
+        450
+      ],
+      "size": [
+        690,
+        460
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1947
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "video/Seedance2.5_draft_to_final_video",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/Seedance2.5_draft_to_final_video",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 776,
+      "type": "SaveVideo",
+      "pos": [
+        4020,
+        -430
+      ],
+      "size": [
+        580,
+        390
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1963
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "video/anais_pursuer_seedance25_draft_480p_v2",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/anais_pursuer_seedance25_draft_480p_v2",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 778,
+      "type": "MarkdownNote",
+      "pos": [
+        1820,
+        -670
+      ],
+      "size": [
+        590,
+        440
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Anais vs Pursuer v2 \u2014 Seedance 2.5 Draft (5-Reference R2V, 10s, 1x Speed)\n\n- image_1: Character 1 Sheet (characters/)\n- image_2: Character 2 Sheet (characters/)\n- image_3: Hero Prop Sheet (props/)\n- image_4: Empty Set Sheet (setting/)\n- image_5: 4-Panel Action Storyboard (storyboard/)\n\nReplace the 5 placeholder filenames in BOTH widgets_values and widgets_values_named with your Comfy Cloud uploaded filenames before running."
+      ],
+      "widgets_values_named": {
+        "text": "## Anais vs Pursuer v2 \u2014 Seedance 2.5 Draft (5-Reference R2V, 10s, 1x Speed)\n\n- image_1: Character 1 Sheet (characters/)\n- image_2: Character 2 Sheet (characters/)\n- image_3: Hero Prop Sheet (props/)\n- image_4: Empty Set Sheet (setting/)\n- image_5: 4-Panel Action Storyboard (storyboard/)\n\nReplace the 5 placeholder filenames in BOTH widgets_values and widgets_values_named with your Comfy Cloud uploaded filenames before running."
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 788,
+      "type": "LoadImage",
+      "pos": [
+        2500,
+        -160
+      ],
+      "size": [
+        390,
+        380
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1984
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "REPLACE_WITH_CHAR2_SHEET_IMAGE.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "REPLACE_WITH_CHAR2_SHEET_IMAGE.png",
+        "upload": "image"
+      },
+      "title": "LoadImage 2 - Pursuer Sheet"
+    },
+    {
+      "id": 789,
+      "type": "ByteDance2ReferenceNodeV2",
+      "pos": [
+        3000,
+        -430
+      ],
+      "size": [
+        400,
+        538
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model.reference_images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1983
+        },
+        {
+          "name": "model.reference_images.image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1984
+        },
+        {
+          "name": "model.reference_images.image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1985
+        },
+        {
+          "name": "model.reference_images.image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1986
+        },
+        {
+          "name": "model.reference_images.image_5",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1987
+        },
+        {
+          "name": "model.reference_images.image_6",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "model.reference_videos.video_1",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "model.reference_audios.audio_1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "model.reference_assets.asset_1",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1963
+          ]
+        },
+        {
+          "name": "draft_task_id",
+          "type": "STRING",
+          "links": [
+            1962
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ByteDance2ReferenceNodeV2"
+      },
+      "widgets_values": [
+        "Seedance 2.5 Draft",
+        "Reference Map: image_1 is Anais (character sheet), image_2 is the Pursuer (character sheet), image_3 is the matte-black Glock 19 Gen 5 pistol (hero prop sheet), image_4 is the Dark Brick Alley Set Sheet (Top-Right = Street Entrance, Top-Left = Dead-End Alley), image_5 is the 4-panel storyboard sequence (top-left -> top-right -> bottom-left -> bottom-right)\nRule: Maintain strict facial, hair, wardrobe, prop, and set consistency across all shots. Output a full-frame continuous 16:9 widescreen film (never render a split-screen or 2x2 grid).\nMotion & Speed Rule: Strictly 1x normal real-time playback speed throughout the entire 10-second video (NO slow motion, NO speed ramping, NO bullet-time)\nSet Geography (image_4): Anais walks deeper into the dark brick alley coming from the bigger lit city street behind her (Street Entrance = image_4 Top-Right with iron fire escape, black dumpster, and misty city cross-street). When she turns 180 degrees to shoot in Beat 4, the camera cuts 180 degrees so the Dead-End of the alley (image_4 Top-Left with narrow dark brick walls, drainpipe, and single tiny distant wall sconce) is behind her.\nLighting: 5.0 / 10 brightness (-1.5 EV underexposed low-key night cinematography matching image_4, deep shadows, cold moonlight on wet asphalt puddles, no bright overhead streetlights)\nStyle: Photorealistic live-action action-thriller cinematography, 35mm anamorphic lens, shallow depth of field, handheld realism, natural film grain, no text or watermarks\n0.0s - 3.0s (Beat 1 - Top-Left, Camera A Looking Toward Street Entrance): Medium-wide tracking shot moving backward ahead of Anais as she steps off the bigger misty city street and walks calmly deeper into the dark brick alley past the black dumpster and iron fire escape (image_4 Top-Right), looking innocent and unaware; behind her at the street mouth, the Pursuer turns off the street and stalks into the alley with his hood pulled up and both hands buried inside his front hoodie pocket\n3.0s - 5.5s (Beat 2 - Top-Right, Camera A Push-In & Rack Focus): Camera pushes in and rack-focuses past Anais's soft-focus foreground onto the Pursuer closing the distance down the alley behind her with violent intent and both hands tucked deep inside his front hoodie pocket, the misty street entrance and traffic lights glowing dimly behind him\n5.5s - 7.2s (Beat 3 - Bottom-Left, Camera A Simple 180-Degree Left Pivot): Still on Camera A looking back toward the Pursuer and street entrance; Anais stops on a dime and executes a single, clean 180-degree pivot to her left (NO 360-degree spin\u2014her back and left shoulder turn toward camera so she faces directly back down the alley toward the Pursuer) while smoothly drawing the real-scale matte-black Glock 19 (image_3) from inside her white puffer jacket\n7.2s - 10.0s (Beat 4 - Bottom-Right, Hard 180-Degree Reverse Cut to Camera B): Hard cut to a tight waist-up medium close-up with the dark dead-end of the alley (image_4 Top-Left) behind Anais; at crisp 1x real-time normal speed (strictly NO slow motion), Anais locks into a steady two-handed tactical shooting stance aimed slightly off-center past the left side of the camera lens (matching image_5 Bottom-Right), fires three rapid real-time rounds in quick succession (bang-bang-bang in ~1.2 seconds) with sharp orange-gold muzzle flashes and fast slide recoil, then holds locked on target as thin gunsmoke curls from the barrel\nAudio: Distant faint city street hum fading into quiet dark alley ambience, wet boot footsteps accelerating on damp asphalt behind her, quick jacket rustle and crisp metallic draw, then three loud rapid real-time 9mm gunshots echoing off the brick walls followed by quick brass casing clinks on wet pavement; no background music",
+        "480p",
+        "16:9",
+        10,
+        true,
+        "reference",
+        "mp4",
+        true,
+        false,
+        2048,
+        "fixed",
+        false
+      ],
+      "widgets_values_named": {
+        "model": "Seedance 2.5 Draft",
+        "model.prompt": "Reference Map: image_1 is Anais (character sheet), image_2 is the Pursuer (character sheet), image_3 is the matte-black Glock 19 Gen 5 pistol (hero prop sheet), image_4 is the Dark Brick Alley Set Sheet (Top-Right = Street Entrance, Top-Left = Dead-End Alley), image_5 is the 4-panel storyboard sequence (top-left -> top-right -> bottom-left -> bottom-right)\nRule: Maintain strict facial, hair, wardrobe, prop, and set consistency across all shots. Output a full-frame continuous 16:9 widescreen film (never render a split-screen or 2x2 grid).\nMotion & Speed Rule: Strictly 1x normal real-time playback speed throughout the entire 10-second video (NO slow motion, NO speed ramping, NO bullet-time)\nSet Geography (image_4): Anais walks deeper into the dark brick alley coming from the bigger lit city street behind her (Street Entrance = image_4 Top-Right with iron fire escape, black dumpster, and misty city cross-street). When she turns 180 degrees to shoot in Beat 4, the camera cuts 180 degrees so the Dead-End of the alley (image_4 Top-Left with narrow dark brick walls, drainpipe, and single tiny distant wall sconce) is behind her.\nLighting: 5.0 / 10 brightness (-1.5 EV underexposed low-key night cinematography matching image_4, deep shadows, cold moonlight on wet asphalt puddles, no bright overhead streetlights)\nStyle: Photorealistic live-action action-thriller cinematography, 35mm anamorphic lens, shallow depth of field, handheld realism, natural film grain, no text or watermarks\n0.0s - 3.0s (Beat 1 - Top-Left, Camera A Looking Toward Street Entrance): Medium-wide tracking shot moving backward ahead of Anais as she steps off the bigger misty city street and walks calmly deeper into the dark brick alley past the black dumpster and iron fire escape (image_4 Top-Right), looking innocent and unaware; behind her at the street mouth, the Pursuer turns off the street and stalks into the alley with his hood pulled up and both hands buried inside his front hoodie pocket\n3.0s - 5.5s (Beat 2 - Top-Right, Camera A Push-In & Rack Focus): Camera pushes in and rack-focuses past Anais's soft-focus foreground onto the Pursuer closing the distance down the alley behind her with violent intent and both hands tucked deep inside his front hoodie pocket, the misty street entrance and traffic lights glowing dimly behind him\n5.5s - 7.2s (Beat 3 - Bottom-Left, Camera A Simple 180-Degree Left Pivot): Still on Camera A looking back toward the Pursuer and street entrance; Anais stops on a dime and executes a single, clean 180-degree pivot to her left (NO 360-degree spin\u2014her back and left shoulder turn toward camera so she faces directly back down the alley toward the Pursuer) while smoothly drawing the real-scale matte-black Glock 19 (image_3) from inside her white puffer jacket\n7.2s - 10.0s (Beat 4 - Bottom-Right, Hard 180-Degree Reverse Cut to Camera B): Hard cut to a tight waist-up medium close-up with the dark dead-end of the alley (image_4 Top-Left) behind Anais; at crisp 1x real-time normal speed (strictly NO slow motion), Anais locks into a steady two-handed tactical shooting stance aimed slightly off-center past the left side of the camera lens (matching image_5 Bottom-Right), fires three rapid real-time rounds in quick succession (bang-bang-bang in ~1.2 seconds) with sharp orange-gold muzzle flashes and fast slide recoil, then holds locked on target as thin gunsmoke curls from the barrel\nAudio: Distant faint city street hum fading into quiet dark alley ambience, wet boot footsteps accelerating on damp asphalt behind her, quick jacket rustle and crisp metallic draw, then three loud rapid real-time 9mm gunshots echoing off the brick walls followed by quick brass casing clinks on wet pavement; no background music",
+        "model.resolution": "480p",
+        "model.ratio": "16:9",
+        "model.duration": 10,
+        "model.generate_audio": true,
+        "model.task_type": "reference",
+        "model.output_format": "mp4",
+        "model.auto_downscale": true,
+        "model.auto_upscale": false,
+        "seed": 2048,
+        "control_after_generate": "fixed",
+        "watermark": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 795,
+      "type": "LoadImage",
+      "pos": [
+        2490,
+        -600
+      ],
+      "size": [
+        390,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1983
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "REPLACE_WITH_CHAR1_SHEET_IMAGE.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "REPLACE_WITH_CHAR1_SHEET_IMAGE.png",
+        "upload": "image"
+      },
+      "title": "LoadImage 1 - Anais Sheet"
+    },
+    {
+      "id": 796,
+      "type": "LoadImage",
+      "pos": [
+        2500,
+        260
+      ],
+      "size": [
+        390,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1985
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "REPLACE_WITH_PROP_SHEET_IMAGE.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "REPLACE_WITH_PROP_SHEET_IMAGE.png",
+        "upload": "image"
+      },
+      "title": "LoadImage 3 - Glock 19 Prop Sheet"
+    },
+    {
+      "id": 797,
+      "type": "LoadImage",
+      "pos": [
+        2500,
+        680
+      ],
+      "size": [
+        390,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1986
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "REPLACE_WITH_SET_SHEET_IMAGE.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "REPLACE_WITH_SET_SHEET_IMAGE.png",
+        "upload": "image"
+      },
+      "title": "LoadImage 4 - Dark Alley Set Sheet"
+    },
+    {
+      "id": 798,
+      "type": "LoadImage",
+      "pos": [
+        2500,
+        1100
+      ],
+      "size": [
+        390,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1987
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "REPLACE_WITH_STORYBOARD_IMAGE.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "REPLACE_WITH_STORYBOARD_IMAGE.png",
+        "upload": "image"
+      },
+      "title": "LoadImage 5 - 4-Panel Storyboard v2"
+    }
+  ],
+  "links": [
+    [
+      1962,
+      789,
+      1,
+      771,
+      0,
+      "STRING"
+    ],
+    [
+      1947,
+      774,
+      0,
+      775,
+      0,
+      "VIDEO"
+    ],
+    [
+      1963,
+      789,
+      0,
+      776,
+      0,
+      "VIDEO"
+    ],
+    [
+      1983,
+      795,
+      0,
+      789,
+      0,
+      "IMAGE"
+    ],
+    [
+      1984,
+      788,
+      0,
+      789,
+      1,
+      "IMAGE"
+    ],
+    [
+      1985,
+      796,
+      0,
+      789,
+      2,
+      "IMAGE"
+    ],
+    [
+      1986,
+      797,
+      0,
+      789,
+      3,
+      "IMAGE"
+    ],
+    [
+      1987,
+      798,
+      0,
+      789,
+      4,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Stage 2: Render the final video from the draft task ID",
+      "bounding": [
+        2460,
+        290,
+        2200,
+        720
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Stage 1: Create and preview the draft video",
+      "bounding": [
+        2460,
+        -700,
+        2210,
+        950
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.231932920671191,
+      "offset": [
+        1893.9185936284584,
+        1694.602659542651
+      ]
+    },
+    "frontendVersion": "1.53.6",
+    "workflowRendererVersion": "LG",
+    "VHS_MetadataImage": true,
+    "VHS_latentpreview": false,
+    "VHS_KeepIntermediate": true,
+    "VHS_latentpreviewrate": 0,
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}

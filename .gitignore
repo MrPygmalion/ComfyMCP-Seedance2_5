@@ -1,0 +1,20 @@
+# OS & editor clutter
+.DS_Store
+._*
+Thumbs.db
+
+# Secrets & local env (never commit COMFY_API_KEY)
+.env
+.env.local
+.env.*.local
+
+# Partial downloads & temp files
+*.part
+*.tmp
+
+# Viewer-rendered videos & session task IDs (kept local at project root)
+*.mp4
+*.mov
+*.webm
+workflows/*draft_task_id*.txt
+workflows/active_*.json
