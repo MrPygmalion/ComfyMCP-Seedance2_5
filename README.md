@@ -62,7 +62,7 @@ ComfyMCP-Seedance2_5/
   setting/
     alley_seedream55_4panel_setsheet.png                # Empty 180-degree location turnaround
   storyboard/
-    anais_pursuer_seedream55_4panel_storyboard_v2.png   # 4-panel camera-locked storyboard
+    storyboard_4panel.png                               # 4-panel camera-locked storyboard
   workflows/
     seedance25_draft_5ref_workflow.json                 # Step 3: 5-ref Seedance 2.5 Draft (480p)
     seedvr2_7b_sharp_1080p_upscale_workflow.json        # Step 4: Locked SeedVR2 7B Sharp (1080p)
@@ -86,7 +86,7 @@ To stop characters, weapons, and backgrounds from drifting across cuts, **Step 1
 | ![Glock 19 Prop Sheet](./props/glock19_seedream55_4panel_propsheet.png) | ![Dark Alley Set Sheet](./setting/alley_seedream55_4panel_setsheet.png) |
 
 ### 4-Panel Action Storyboard (`storyboard/`)
-![4-Panel Action Storyboard](./storyboard/anais_pursuer_seedream55_4panel_storyboard_v2.png)
+![4-Panel Action Storyboard](./storyboard/storyboard_4panel.png)
 
 ---
 

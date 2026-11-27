@@ -139,7 +139,7 @@ Execute one sub-step at a time (draft -> `confirm` -> download -> visual audit):
 
 ## Step 2: Generate or Remix the 4-Panel Action Storyboard (`Seedream 5.5`, 4 Sheets Attached)
 
-*(Skip Step 2 in Mode A — Run Demo, or in Mode B — Remix if the user kept the included `storyboard/anais_pursuer_seedream55_4panel_storyboard_v2.png` as-is.)*
+*(Skip Step 2 in Mode A — Run Demo, or in Mode B — Remix if the user kept the included `storyboard/storyboard_4panel.png` as-is.)*
 
 - **2.1 — Draft & Generate Storyboard (`PROJECT_DIR/storyboard/storyboard_4panel.png`, `2560x1440`):**
   Call `partner_generate` (`seedream 5.5`, `size: "2560x1440"`) passing all 4 Step 1 sheets in `medias` (using `prompt_id` for freshly generated sheets or `upload_file` hashes for reused local PNGs):
@@ -148,8 +148,8 @@ Execute one sub-step at a time (draft -> `confirm` -> download -> visual audit):
   - `image_3`: Hero Prop Sheet (`1.3` — explicitly enforce **accurate real-world compact hand scale, NOT oversized**)
   - `image_4`: Empty Set Sheet (`1.4`)
 
-  **Mandatory 180-Degree Blocking Rule (Prevents 360° Spins & Background Morphing):**
-  - `Top-Left` (Beat 1), `Top-Right` (Beat 2), and `Bottom-Left` (Beat 3) MUST stay on **Camera A** facing `End_A` (`image_4` Top-Right).
+  **Mandatory 180-Degree Blocking & Set-Continuity Rule (Prevents 360° Spins, Mid-Beat Jump Cuts & Background Morphing):**
+  - `Top-Left` (Beat 1), `Top-Right` (Beat 2), and `Bottom-Left` (Beat 3) MUST stay on **Camera A** facing `End_A` (`image_4` Top-Right) as **one continuous unbroken shot** — preserve identical left/right wall architecture and landmark positions across all three panels (same doors/windows, dumpster passing naturally behind the lens, same fire escape on the right) so the video model never swaps walls or teleports props mid-walk.
   - In `Bottom-Left` (Beat 3), show `CHARACTER_1` turning **160–180 degrees away from Camera A** (rear three-quarter over-the-shoulder view facing back toward `CHARACTER_2`) while drawing `HERO_PROP`. Never face her back toward Camera A while `CHARACTER_2` is still behind her.
   - In `Bottom-Right` (Beat 4), make a **hard 180-degree reverse cut to Camera B** so `End_B` (`image_4` Top-Left) is behind `CHARACTER_1` as she aims slightly off-center past the lens.
 
@@ -178,7 +178,7 @@ Use the pre-wired workflow template shipped at **`workflows/seedance25_draft_5re
     - `model.duration`: `DURATION_SECONDS`
     - `model.generate_audio`: `true`
     - `model.task_type`: `"reference"`
-    - `model.prompt`: Structured `Key: Value` prompt with explicit beat timestamps (`0.0s - ...`), explicit `Strictly 1x normal real-time playback speed (NO slow motion, NO speed ramping)`, explicit `full-frame continuous video (never render a 2x2 split-screen)`, explicit 180-degree reverse cut geography, and explicit `Audio:` design.
+    - `model.prompt`: Structured `Key: Value` prompt with an explicit **Single-Take Shot Grouping Rule** — wrap consecutive same-camera beats (`0.0s - 7.2s`, Beats 1–3) inside **`Shot 1 (0.0s - 7.2s — ONE Single Unbroken Continuous Camera A Take, ZERO Cuts / ZERO Set or Prop Swaps)`** so the model never treats a beat timestamp boundary as a jump cut, and declare **ONLY ONE hard cut in the entire clip** at **`Shot 2 (7.2s - 10.0s — 180-Degree Reverse Cut to Camera B)`**. Also include explicit `Strictly 1x normal real-time playback speed (NO slow motion, NO speed ramping)`, `full-frame continuous video (never render a 2x2 split-screen)`, 180-degree reverse cut geography, and `Audio:` design.
 - **3.3 — CRITICAL DEVEX GUARDRAIL (`widgets_values_named`):**
   - Comfy Cloud's server-side save-to-API converter gives **`widgets_values_named` priority over `widgets_values`**.
   - **You MUST update BOTH `widgets_values` AND `widgets_values_named`** on all 5 `LoadImage` nodes, `ByteDance2ReferenceNodeV2`, and `SaveVideo`, and verify zero `REPLACE_WITH_*` placeholders remain before uploading.
