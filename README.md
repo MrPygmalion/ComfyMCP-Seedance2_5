@@ -14,8 +14,8 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
 - Sign up for Comfy Cloud here: **[Comfy Cloud Pricing](https://comfy.org/pricing?via=mrpygmalion)** *(Affiliate disclosure: using this link supports MrPygmalion at no extra cost to you.)*
 - Open **Account / Developer Settings** and generate your **`COMFY_API_KEY`**.
 - **Plan & Cost Breakdown (`10-Second` `1080p` Default):** Partner Nodes (`Seedream 5.5` + `Seedance 2.5`) and programmatic Comfy Cloud API/MCP access require a paid Comfy Cloud plan starting at **Standard (`$20/month` or `$16/mo` yearly — `~4,200 credits/month`)**:
-  - **Quick Remix using this repo's sheets (`~389 credits` / `~$1.85` for full `1080p`):** Upload the included sheets (`0 credits`), render your **`10-second` `480p` Draft** (`~311 cr` / `$1.48`), and upscale to crisp **`1080p` via open-source `SeedVR2 7B Sharp`** (`~77 cr` / `$0.37`) — **`~10–11` full `1080p` scenes/month on Standard** *(vs. `~$9.50` per clip for native ByteDance `1080p`)*. Add `~18 credits` (`~$0.08`) per targeted `Seedream 5.5` edit if you swap a character, outfit, prop, or beat.
-  - **Build an all-new scene from scratch (`~448 credits` / `~$2.12` for full `1080p`):** Generate 4 new sheets (`~42 cr`) + 1 storyboard (`~18 cr`) + `10s` `480p` Draft (`~311 cr`) + **`1080p` `SeedVR2 7B Sharp`** (`~77 cr`) — **`~9` full `1080p` scenes/month on Standard**.
+  - **Mode A — Run Demo using this repo's sheets as-is (`~389 credits` / `~$1.85` for full `1080p`):** Upload the included sheets (`0 credits`), render your **`10-second` `480p` Draft** (`~311 cr` / `$1.48`), and upscale to crisp **`1080p` via open-source `SeedVR2 7B Sharp`** (`~77 cr` / `$0.37`) — **`~10–11` full `1080p` scenes/month on Standard** *(vs. `~$9.50` per clip for native ByteDance `1080p`)*.
+  - **Mode B — Remix (swap any detail or build an all-new scene from scratch, `~407–448 credits` / `~$1.93–$2.12` for full `1080p`):** Add `~18 credits` (`~$0.08`) per targeted `Seedream 5.5` edit to swap a character, outfit, prop, setting, or beat — or generate 4 new sheets (`~42 cr`) + 1 storyboard (`~18 cr`) + `10s` `480p` Draft (`~311 cr`) + **`1080p` `SeedVR2 7B Sharp`** (`~77 cr`) for **`~9` all-new `1080p` scenes/month on Standard**.
 
 ### 2. Connect the Official Comfy Cloud MCP Server (`https://cloud.comfy.org/mcp`)
 - **Claude Code:**
@@ -30,7 +30,7 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
         "transport": "http",
         "url": "https://cloud.comfy.org/mcp",
         "headers": {
-          "Authorization": "Bearer YOUR_COMFY_API_KEY"
+          "X-API-Key": "YOUR_COMFY_API_KEY"
         }
       }
     }
@@ -40,8 +40,8 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
 ### 3. Run [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) in Your CLI Agent
 1. Clone this repository and pass `@AGENT_WORKFLOW.md` to your CLI agent.
 2. On Turn 1, the agent verifies your Comfy Cloud MCP connection and lets you pick:
-   - **Mode A — Quick Remix (Fastest):** Keep the included sheets in `characters/`, `props/`, `setting/`, and `storyboard/` (tweak anything you want, or run as-is) and render your own `480p` draft + `1080p` final directly into the project root.
-   - **Mode B — Build From Scratch:** Edit the **`User Variables`** YAML block at the top of [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) and generate an all-new 4-pillar scene end-to-end.
+   - **Mode A — Run Demo (Fastest / As-Is):** Use the included starter sheets in `characters/`, `props/`, `setting/`, and `storyboard/` untouched and render your own `480p` draft + `1080p` final directly into the project root.
+   - **Mode B — Remix (Customize or Build From Scratch):** Tell the agent which element(s) you want to alter (character, prop, setting, or storyboard beats) — or edit the **`User Variables`** YAML block at the top of [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) to generate an all-new 4-pillar scene from zero.
 3. The agent drafts every `Key: Value` prompt, JSON payload, and live credit quote, and waits for your explicit **`confirm`** before spending a single credit.
 
 ---
