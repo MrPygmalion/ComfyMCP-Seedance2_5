@@ -12,7 +12,7 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
 
 ### 1. Create a Comfy Cloud Account & Grab Your API Key
 - Sign up for Comfy Cloud here: **[Comfy Cloud Pricing](https://comfy.org/pricing?via=mrpygmalion)** *(Affiliate disclosure: using this link supports MrPygmalion at no extra cost to you.)*
-- Open **Account / Developer Settings** and generate your **`COMFY_API_KEY`**.
+- Open Comfy's Developer Platform (**[platform.comfy.org/profile/api-keys](https://platform.comfy.org/profile/api-keys)**) and generate your **`COMFY_API_KEY`**.
 - **Plan & Cost Breakdown (`10-Second` `1080p` Default):** Partner Nodes (`Seedream 5.5` + `Seedance 2.5`) and programmatic Comfy Cloud API/MCP access require a paid Comfy Cloud plan starting at **Standard (`$20/month` or `$16/mo` yearly — `~4,200 credits/month`)**:
   - **Mode A — Run Demo using this repo's sheets as-is (`~389 credits` / `~$1.85` for full `1080p`):** Upload the included sheets (`0 credits`), render your **`10-second` `480p` Draft** (`~311 cr` / `$1.48`), and upscale to crisp **`1080p` via open-source `SeedVR2 7B Sharp`** (`~77 cr` / `$0.37`) — **`~10–11` full `1080p` scenes/month on Standard** *(vs. `~$9.50` per clip for native ByteDance `1080p`)*.
   - **Mode B — Remix (swap any detail or build an all-new scene from scratch, `~407–448 credits` / `~$1.93–$2.12` for full `1080p`):** Add `~18 credits` (`~$0.08`) per targeted `Seedream 5.5` edit to swap a character, outfit, prop, setting, or beat — or generate 4 new sheets (`~42 cr`) + 1 storyboard (`~18 cr`) + `10s` `480p` Draft (`~311 cr`) + **`1080p` `SeedVR2 7B Sharp`** (`~77 cr`) for **`~9` all-new `1080p` scenes/month on Standard**.

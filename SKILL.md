@@ -13,7 +13,7 @@ Execute these setup checks immediately on Turn 1 before drafting any generation 
 1. **Verify Comfy Cloud MCP Connection:**
    Call `get_server_info` on the `comfy-cloud` MCP server to verify the workspace is connected and authenticated.
    - **If NOT connected:** Halt immediately and walk the user through connecting the official remote Comfy Cloud MCP server (`https://cloud.comfy.org/mcp`):
-     - **Step A — Get a Comfy Cloud API Key:** Sign in at `https://cloud.comfy.org` -> Account / Developer Settings -> generate or copy `COMFY_API_KEY`.
+     - **Step A — Get a Comfy Cloud API Key:** Sign in at Comfy's Developer Platform (`https://platform.comfy.org/profile/api-keys`) -> **Profile -> API Keys** -> click **+ New** to generate and copy your `COMFY_API_KEY`.
      - **Step B — Add `comfy-cloud` to Your MCP Client:**
        - **Claude Code:**
          ```bash
@@ -35,12 +35,14 @@ Execute these setup checks immediately on Turn 1 before drafting any generation 
          }
          ```
      - **Step C — Restart your agent** so `comfy-cloud` tools load, then re-run this prompt.
-2. **Choose Workflow Mode & Confirm `PROJECT_DIR`:**
-   Inspect the current repo folders (`characters/`, `props/`, `setting/`, `storyboard/`, `workflows/`) and ask the user which mode they want to run:
-   - **Mode A — Run Demo (As-Is / Fastest):** Uses the 5 starter sheets already inside `characters/`, `props/`, `setting/`, and `storyboard/` strictly as-is (`0 credits` to upload via `upload_file`). Skip **Step 1** and **Step 2** completely and jump straight to **Step 3** (`480p` Draft) and **Step 4** (`1080p` SeedVR2 7B Sharp), saving rendered videos directly to the project root.
-   - **Mode B — Remix (Customize or Build From Scratch):** Immediately ask the user **which part(s) of the scene they want to alter**: `Character 1`, `Character 2`, `Hero Prop`, `Setting`, `Storyboard / Beats`, or **All of them (all-new scene from `User Variables`)**:
-     - If they want to **swap 1 or more elements** -> reuse unchanged starter sheets as-is, run only the affected **Step 1 / Step 2** sub-step(s), then proceed to **Step 3** and **Step 4**.
-     - If they want an **all-new scene from scratch** -> confirm `PROJECT_DIR` (e.g., `./scene_02` to keep the repo's starter sheets untouched, or `.` to work in the repo root), ensure the 5 clean asset subdirectories exist, and run **Steps 1 → 4** from the `User Variables` YAML block:
+2. **Choose Workflow Mode & Confirm Output Folder (`PROJECT_DIR`):**
+   Inspect the current repo folders (`characters/`, `props/`, `setting/`, `storyboard/`, `workflows/`) and ask the user:
+   - **Output folder (`PROJECT_DIR`):** Ask where generated videos should be saved — defaulting to `.` (the cloned repository root) so rendered `.mp4` files land cleanly at the top level, or any custom folder path the user prefers.
+   - **Workflow Mode:**
+     - **Mode A — Run Demo (As-Is / Fastest):** Uses the 5 starter sheets already inside `characters/`, `props/`, `setting/`, and `storyboard/` strictly as-is (`0 credits` to upload via `upload_file`). Skip **Step 1** and **Step 2** completely and jump straight to **Step 3** (`480p` Draft) and **Step 4** (`1080p` SeedVR2 7B Sharp), saving rendered videos directly to `PROJECT_DIR` (default: project root).
+     - **Mode B — Remix (Customize or Build From Scratch):** Immediately ask the user **which part(s) of the scene they want to alter**: `Character 1`, `Character 2`, `Hero Prop`, `Setting`, `Storyboard / Beats`, or **All of them (all-new scene from `User Variables`)**:
+       - If they want to **swap 1 or more elements** -> reuse unchanged starter sheets as-is, run only the affected **Step 1 / Step 2** sub-step(s), then proceed to **Step 3** and **Step 4**.
+       - If they want an **all-new scene from scratch** -> confirm whether to keep `PROJECT_DIR` as `.` or use a separate subfolder (e.g., `./scene_02` to keep the repo's starter sheets untouched), ensure the 5 clean asset subdirectories exist, and run **Steps 1 → 4** from the `User Variables` YAML block:
        ```text
        PROJECT_DIR/
          characters/                 # char1_charsheet.png, char2_charsheet.png
