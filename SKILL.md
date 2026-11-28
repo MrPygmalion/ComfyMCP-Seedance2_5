@@ -1,4 +1,9 @@
-# Comfy Cloud MCP + Seedance 2.5 — AI Cinematic Workflow Agent Prompt
+---
+name: comfy-seedance-cinema
+description: End-to-end AI cinematic workflow over Comfy Cloud MCP using Seedream 5.5 (4-Pillar consistency sheets & 180-degree storyboard), Seedance 2.5 Draft (5-reference 480p video + audio), and locked SeedVR2 7B Sharp (1080p GPU upscale) with live credit quotes and confirm guardrails.
+---
+
+# Comfy Cloud MCP + Seedance 2.5 — AI Cinematic Workflow (`SKILL.md`)
 By **MrPygmalion** | Zero local GPU required. Runs end-to-end with any AI agent via the official **Comfy Cloud MCP** server (`https://cloud.comfy.org/mcp`) using **Seedream 5.5** (4-Pillar Asset Sheets + 4-Panel Storyboard), **Seedance 2.5 Draft** (5-Reference `480p` Video + Native Audio), and open-source **SeedVR2 7B Sharp** (`1080p` GPU Upscale).
 
 ## Agent Workflow Setup (Run FIRST Before Explaining or Executing Anything)

@@ -2,7 +2,7 @@
 
 **No spaghetti node graphs. No `$4,000` local GPU. No Higgsfield subscription required.**
 
-This repository accompanies the **MrPygmalion** tutorial **`Comfy Cloud MCP + Seedance 2.5: AI Cinematic Workflow`**. Instead of dragging 40 ComfyUI nodes by hand, you drop one executable Markdown runbook (**[`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md)**) into **Antigravity CLI (`agy`)**, **Claude Code**, or **Cursor**, and let your AI agent orchestrate **Seedream 5.5** + **Seedance 2.5 Draft** + open-source **SeedVR2 7B Sharp (`1080p`)** end-to-end over the official **Comfy Cloud MCP** server.
+This repository accompanies the **MrPygmalion** tutorial **`Comfy Cloud MCP + Seedance 2.5: AI Cinematic Workflow`**. Instead of dragging 40 ComfyUI nodes by hand, you drop one portable Agent Skill (**[`SKILL.md`](./SKILL.md)**) into **Antigravity CLI (`agy`)**, **Claude Code**, or **Cursor**, and let your AI agent orchestrate **Seedream 5.5** + **Seedance 2.5 Draft** + open-source **SeedVR2 7B Sharp (`1080p`)** end-to-end over the official **Comfy Cloud MCP** server.
 
 All 5 reference sheets and both pre-wired ComfyUI workflow templates are included so you can **clone this repo, optionally customize any character, prop, location, or beat, and run the job yourself** — with your own rendered `480p` draft and `1080p` final `.mp4` landing directly in the project root for instant playback.
 
@@ -37,11 +37,11 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
   }
   ```
 
-### 3. Run [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) in Your CLI Agent
-1. Clone this repository and pass `@AGENT_WORKFLOW.md` to your CLI agent.
+### 3. Run [`SKILL.md`](./SKILL.md) in Your CLI Agent
+1. Clone this repository and pass `@SKILL.md` to your CLI agent (or drop `SKILL.md` into your agent's skills folder).
 2. On Turn 1, the agent verifies your Comfy Cloud MCP connection and lets you pick:
    - **Mode A — Run Demo (Fastest / As-Is):** Use the included starter sheets in `characters/`, `props/`, `setting/`, and `storyboard/` untouched and render your own `480p` draft + `1080p` final directly into the project root.
-   - **Mode B — Remix (Customize or Build From Scratch):** Tell the agent which element(s) you want to alter (character, prop, setting, or storyboard beats) — or edit the **`User Variables`** YAML block at the top of [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) to generate an all-new 4-pillar scene from zero.
+   - **Mode B — Remix (Customize or Build From Scratch):** Tell the agent which element(s) you want to alter (character, prop, setting, or storyboard beats) — or edit the **`User Variables`** YAML block at the top of [`SKILL.md`](./SKILL.md) to generate an all-new 4-pillar scene from zero.
 3. The agent drafts every `Key: Value` prompt, JSON payload, and live credit quote, and waits for your explicit **`confirm`** before spending a single credit.
 
 ---
@@ -53,7 +53,7 @@ The repo ships all 5 example sheets and both scrubbed workflow templates. No pre
 ```text
 ComfyMCP-Seedance2_5/
   README.md                                             # You are here
-  AGENT_WORKFLOW.md                                     # Executable CLI agent runbook
+  SKILL.md                                              # Portable Agent Skill for Comfy Cloud MCP
   characters/
     anais_seedream55_4panel_charsheet.png               # Character 1 (4-panel turnaround)
     pursuer_seedream55_4panel_charsheet.png             # Character 2 (4-panel turnaround)
@@ -103,7 +103,7 @@ To stop characters, weapons, and backgrounds from drifting across cuts, **Step 1
 
 ## Key DevEx Gotchas Solved Inside This Repo
 
-1. **`widgets_values_named` Priority Trap:** Newer ComfyUI save-format workflows store both a positional `widgets_values` array and a **`widgets_values_named`** dictionary on every node. Comfy Cloud's server-side save-to-API converter gives `widgets_values_named` priority — editing only `widgets_values` silently runs stale inputs. `AGENT_WORKFLOW.md` enforces updating **both** fields and auditing the compiled API graph (`include_workflow: true`) before spending credits.
+1. **`widgets_values_named` Priority Trap:** Newer ComfyUI save-format workflows store both a positional `widgets_values` array and a **`widgets_values_named`** dictionary on every node. Comfy Cloud's server-side save-to-API converter gives `widgets_values_named` priority — editing only `widgets_values` silently runs stale inputs. `SKILL.md` enforces updating **both** fields and auditing the compiled API graph (`include_workflow: true`) before spending credits.
 2. **Stock `SeedVR2` Template Traps (Already Fixed in `workflows/seedvr2_7b_sharp_1080p_upscale_workflow.json`):** Comfy's default `utility_seedvr2_video_upscale` template clips videos to 4 seconds via an `ImageFromBatch` (`96`-frame) node and uses `batch_size: 5`, `temporal_overlap: 0`, `color_correction: "lab"` inside a hidden subgraph (causing temporal "AI fuzz" in motion). Our shipped flat workflow removes `ImageFromBatch` and locks **`seedvr2_ema_7b_sharp_fp16.safetensors`**, **`batch_size: 41`**, **`temporal_overlap: 4`**, **`uniform_batch_size: true`**, **`prepend_frames: 4`**, and **`color_correction: "wavelet"`**.
 
 ---
