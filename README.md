@@ -124,6 +124,6 @@ Pulled directly from Comfy Cloud's `get_billing_activity` ledger (`~211 credits 
 ---
 
 ## Links & Disclosure
-- **Workflow Hub & Guides:** [mrpygmalion-site.onrender.com](https://mrpygmalion-site.onrender.com)
+- **Workflow Hub & Guides:** [mrpygmalion.onrender.com](https://mrpygmalion.onrender.com)
 - **YouTube:** `@MrPygmalion`
 - **FTC Disclosure:** Links to Comfy Cloud in this repository and accompanying videos may be affiliate links, meaning MrPygmalion may earn a commission on qualifying signups at no additional cost to you.
