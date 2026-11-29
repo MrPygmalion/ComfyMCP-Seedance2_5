@@ -40,9 +40,18 @@ Execute these setup checks immediately on Turn 1 before drafting any generation 
    - **Output folder (`PROJECT_DIR`):** Ask where generated videos should be saved — defaulting to `.` (the cloned repository root) so rendered `.mp4` files land cleanly at the top level, or any custom folder path the user prefers.
    - **Workflow Mode:**
      - **Mode A — Run Demo (As-Is / Fastest):** Uses the 5 starter sheets already inside `characters/`, `props/`, `setting/`, and `storyboard/` strictly as-is (`0 credits` to upload via `upload_file`). Skip **Step 1** and **Step 2** completely and jump straight to **Step 3** (`480p` Draft) and **Step 4** (`1080p` SeedVR2 7B Sharp), saving rendered videos directly to `PROJECT_DIR` (default: project root).
-     - **Mode B — Remix (Customize or Build From Scratch):** Immediately ask the user **which part(s) of the scene they want to alter**: `Character 1`, `Character 2`, `Hero Prop`, `Setting`, `Storyboard / Beats`, or **All of them (all-new scene from `User Variables`)**:
-       - If they want to **swap 1 or more elements** -> reuse unchanged starter sheets as-is, run only the affected **Step 1 / Step 2** sub-step(s), then proceed to **Step 3** and **Step 4**.
-       - If they want an **all-new scene from scratch** -> confirm whether to keep `PROJECT_DIR` as `.` or use a separate subfolder (e.g., `./scene_02` to keep the repo's starter sheets untouched), ensure the 5 clean asset subdirectories exist, and run **Steps 1 → 4** from the `User Variables` YAML block:
+     - **Mode B — Remix (100% Conversational — Tweak Example Assets or Build From Scratch):** Never require the user to edit YAML by hand. Ask in plain English whether they want to **(1) Tweak / swap details in the example scene** or **(2) Build a brand-new scene from scratch** *(if they already manually edited the `User Variables` block below, honor their edits directly)*:
+       - **B1 — Tweak / Swap Details in the Example Scene:** Ask in plain English what they want changed (`Character 1`, `Character 2`, `Hero Prop`, `Setting`, `Storyboard / Beats`, or local reference photos to upload — e.g., *"change Anais's jacket to red leather"*, *"swap the alley for a snowy Tokyo street"*, *"replace the prop"*).
+         - For **detail edits** on an existing starter sheet, upload that starter PNG via `upload_file` and pass it into **Step 1** (`partner_generate`) as an in-place edit reference so pose, framing, and untouched details stay locked.
+         - For **full swaps** of an element, generate a fresh sheet in the corresponding **Step 1** sub-step.
+         - Reuse every untouched starter sheet strictly as-is (`0 credits`), update **Step 2** (`storyboard_4panel.png`) whenever any visual element or beat changed, then proceed to **Step 3** and **Step 4**.
+       - **B2 — Brand-New Scene From Scratch (Conversational Creative Brief):** If `User Variables` still holds the default Anais alley preset, **do NOT run Steps 1–4 with defaults**. Instead, guide the user through a short, friendly plain-text **Creative Brief Interview** (1–2 conversational turns — or let the user pitch a 2-sentence story idea and draft the structured brief for their approval) covering the exact inputs this 5-reference pipeline needs:
+         1. **Format & Look:** `ASPECT_RATIO` (`16:9` or `9:16`), `DURATION_SECONDS` (`4–15s`, default `10s`), visual `STYLE`, and `LIGHTING_TARGET`.
+         2. **Characters:** `CHARACTER_1` and `CHARACTER_2` (plain-English descriptions and/or any local photo paths they want to upload via `upload_file`).
+         3. **Hero Prop:** `HERO_PROP` (the key featured or handled object in the scene).
+         4. **Setting / Location:** `SET_LOCATION` — specifically define **both opposite ends** of the space (`End_A_Behind_Camera_Entry` and `End_B_Opposite_180_Reverse`) so camera cuts never morph the background.
+         5. **Story Beats & Audio:** The 4 sequential `SCENE_BEATS` (anchored to `End_A` / `End_B`) plus `AUDIO_DESIGN` (ambience, foley, SFX).
+         - Present the completed Creative Brief summary for a quick user thumbs-up, confirm whether to keep `PROJECT_DIR` as `.` or use a clean subfolder (e.g., `./scene_02` so the repo's starter sheets stay untouched), ensure the 5 clean asset subdirectories exist, and guide the user through **Steps 1 → 4**:
        ```text
        PROJECT_DIR/
          characters/                 # char1_charsheet.png, char2_charsheet.png
@@ -57,7 +66,9 @@ Execute these setup checks immediately on Turn 1 before drafting any generation 
 
 ## Configuration: User Variables & Mandatory Guardrails
 
-### User Variables (Edit Only This Block Before Running)
+### User Variables (Default Example Preset — Optional Direct Edit)
+
+*(In **Mode B — Remix**, you do NOT need to edit this block manually — just talk to your agent in plain English and it will fill or override these values in conversation. Power users may still edit this YAML directly before running.)*
 
 ```yaml
 PROJECT_DIR: "."             # "." uses the cloned repo root (so rendered .mp4 videos land right at root); use "./scene_02" to start a separate project
@@ -119,24 +130,27 @@ Call `partner_generate` on `comfy-cloud` with:
 - `params`: `{ "model": "seedream 5.5", "size": "2048x2048", "response_format": "url", "watermark": false }` *(use `"2560x1440"` for Step 1.4)*
 - `wait_for_output`: `true` *(if the inline wait window times out, poll `wait_for_job`, call `get_output`, download into the exact subfolder below, and visually inspect)*
 
-Execute one sub-step at a time (draft -> `confirm` -> download -> visual audit):
+Execute one sub-step at a time (draft -> `confirm` -> download -> visual audit). For any sub-step where the user is tweaking details on an existing starter sheet in **Mode B1**, upload that existing starter sheet via `upload_file` and attach it in `medias` (`role: "image"`) so identity/layout stays locked while only the requested change is applied.
 
 - **1.1 — Character 1 4-Panel Sheet (`PROJECT_DIR/characters/char1_charsheet.png`, `2048x2048`):**
-  - If `CHARACTER_1.Local_Ref_Paths` is non-empty (or editing the repo's starter sheet), upload via `upload_file` and attach in `medias` (`role: "image"`).
+  - If `CHARACTER_1.Local_Ref_Paths` is non-empty (or tweaking the repo's starter sheet), upload via `upload_file` and attach in `medias` (`role: "image"`).
   - 2x2 neutral warm-grey studio grid (`Text: None`):
     - `Top-Left`: Extreme close-up front headshot
     - `Top-Right`: Extreme close-up back-of-head shot
     - `Bottom-Left`: Full-body front standing pose cropped cleanly at the neck/chin (wardrobe lock)
     - `Bottom-Right`: Full-body rear standing pose cropped cleanly at the neck
 - **1.2 — Character 2 4-Panel Sheet (`PROJECT_DIR/characters/char2_charsheet.png`, `2048x2048`):**
+  - If `CHARACTER_2.Local_Ref_Paths` is non-empty (or tweaking the repo's starter sheet), upload via `upload_file` and attach in `medias` (`role: "image"`).
   - Same 2x2 studio grid schema matching `CHARACTER_2.Brief` (`Text: None`).
 - **1.3 — Hero Prop 4-Panel Turnaround Sheet (`PROJECT_DIR/props/prop_sheet.png`, `2048x2048`):**
+  - If tweaking the repo's starter prop sheet, upload it via `upload_file` and attach in `medias` (`role: "image"`).
   - 2x2 neutral warm-grey studio product grid (`Text: None`) matching `HERO_PROP.Brief`:
     - `Top-Left`: Crisp orthographic left profile
     - `Top-Right`: Crisp orthographic right profile
     - `Bottom-Left`: Front three-quarter isometric angle
     - `Bottom-Right`: Rear three-quarter angle
 - **1.4 — Empty Set / Location 4-Panel Sheet (`PROJECT_DIR/setting/set_sheet.png`, `2560x1440`):**
+  - If tweaking the repo's starter set sheet (e.g., weather, lighting, or architectural changes), upload it via `upload_file` and attach in `medias` (`role: "image"`).
   - **CRITICAL: Zero people / zero characters in the set sheet** so video models never clone ghost silhouettes.
   - 2x2 architectural turnaround matching `LIGHTING_TARGET` (`Text: None`):
     - `Top-Left`: Eye-level view of `End_B_Opposite_180_Reverse`
@@ -156,9 +170,9 @@ Execute one sub-step at a time (draft -> `confirm` -> download -> visual audit):
   - `image_4`: Empty Set Sheet (`1.4`)
 
   **Mandatory 180-Degree Blocking & Set-Continuity Rule (Prevents 360° Spins, Mid-Beat Jump Cuts & Background Morphing):**
-  - `Top-Left` (Beat 1), `Top-Right` (Beat 2), and `Bottom-Left` (Beat 3) MUST stay on **Camera A** facing `End_A` (`image_4` Top-Right) as **one continuous unbroken shot** — preserve identical left/right wall architecture and landmark positions across all three panels (same doors/windows, dumpster passing naturally behind the lens, same fire escape on the right) so the video model never swaps walls or teleports props mid-walk.
-  - In `Bottom-Left` (Beat 3), show `CHARACTER_1` turning **160–180 degrees away from Camera A** (rear three-quarter over-the-shoulder view facing back toward `CHARACTER_2`) while drawing `HERO_PROP`. Never face her back toward Camera A while `CHARACTER_2` is still behind her.
-  - In `Bottom-Right` (Beat 4), make a **hard 180-degree reverse cut to Camera B** so `End_B` (`image_4` Top-Left) is behind `CHARACTER_1` as she aims slightly off-center past the lens.
+  - Any consecutive panels sharing **Camera A** (e.g., `Top-Left` Beat 1, `Top-Right` Beat 2, and `Bottom-Left` Beat 3 in the default 3+1 structure) MUST stay anchored to `End_A` (`image_4` Top-Right) as **one continuous unbroken shot** — preserve identical left/right architecture, lighting, and landmark positions across those panels so the video model never swaps walls or teleports background props mid-shot.
+  - Whenever a character turns, pivots, or interacts with `HERO_PROP` on Camera A, keep screen direction spatially consistent with the previous panel (never rotate a character backwards relative to the other character or break the 180-degree axis).
+  - On any **180-degree reverse cut to Camera B** (e.g., `Bottom-Right` Beat 4), explicitly anchor the background to `End_B` (`image_4` Top-Left) so the video model renders the verified opposite side of the set instead of hallucinating a new location.
 
 - **2.2 — Download & Visual Audit:**
   Save to `PROJECT_DIR/storyboard/storyboard_4panel.png` and audit all 4 panels. If 1–2 panels need fixes (prop scale, tighter framing, missing background landmark), run an in-place surgical edit passing the storyboard `prompt_id` + only the needed reference sheet(s) before proceeding to Step 3.
@@ -185,7 +199,7 @@ Use the pre-wired workflow template shipped at **`workflows/seedance25_draft_5re
     - `model.duration`: `DURATION_SECONDS`
     - `model.generate_audio`: `true`
     - `model.task_type`: `"reference"`
-    - `model.prompt`: Structured `Key: Value` prompt with an explicit **Single-Take Shot Grouping Rule** — wrap consecutive same-camera beats (`0.0s - 7.2s`, Beats 1–3) inside **`Shot 1 (0.0s - 7.2s — ONE Single Unbroken Continuous Camera A Take, ZERO Cuts / ZERO Set or Prop Swaps)`** so the model never treats a beat timestamp boundary as a jump cut, and declare **ONLY ONE hard cut in the entire clip** at **`Shot 2 (7.2s - 10.0s — 180-Degree Reverse Cut to Camera B)`**. Also include explicit `Strictly 1x normal real-time playback speed (NO slow motion, NO speed ramping)`, `full-frame continuous video (never render a 2x2 split-screen)`, 180-degree reverse cut geography, and `Audio:` design.
+    - `model.prompt`: Structured `Key: Value` prompt derived from the active `User Variables` / Creative Brief, using an explicit **Single-Take Shot Grouping Rule** — wrap consecutive same-camera beats into **`Shot 1 (ONE Single Unbroken Continuous Camera A Take, ZERO Cuts / ZERO Set or Prop Swaps)`** *(e.g., `0.0s - 7.2s` covering Beats 1–3 in the default 10s scene)* so the model never treats a beat timestamp boundary as a jump cut, and declare each intentional camera cut explicitly *(e.g., **ONLY ONE hard cut in the entire clip** at `Shot 2: 7.2s - 10.0s — 180-Degree Reverse Cut to Camera B` anchored to `End_B`)*. Also include explicit `Strictly 1x normal real-time playback speed (NO slow motion, NO speed ramping)`, `full-frame continuous video (never render a 2x2 split-screen)`, 180-degree reverse cut geography, and `Audio:` design.
 - **3.3 — CRITICAL DEVEX GUARDRAIL (`widgets_values_named`):**
   - Comfy Cloud's server-side save-to-API converter gives **`widgets_values_named` priority over `widgets_values`**.
   - **You MUST update BOTH `widgets_values` AND `widgets_values_named`** on all 5 `LoadImage` nodes, `ByteDance2ReferenceNodeV2`, and `SaveVideo`, and verify zero `REPLACE_WITH_*` placeholders remain before uploading.
