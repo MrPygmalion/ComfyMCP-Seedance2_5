@@ -2,7 +2,7 @@
 
 **No spaghetti node graphs. No `$4,000` local GPU. No Higgsfield subscription required.**
 
-This repository accompanies the **MrPygmalion** tutorial **`Comfy Cloud MCP + Seedance 2.5: AI Cinematic Workflow`**. Instead of dragging 40 ComfyUI nodes by hand, you drop one portable Agent Skill (**[`SKILL.md`](./SKILL.md)**) into **Antigravity CLI (`agy`)**, **Claude Code**, or **Cursor**, and let your AI agent orchestrate **Seedream 5.5** + **Seedance 2.5 Draft** + open-source **SeedVR2 7B Sharp (`1080p`)** end-to-end over the official **Comfy Cloud MCP** server.
+This repository accompanies the **MrPygmalion** tutorial **[`Comfy Cloud MCP + Seedance 2.5: AI Cinematic Workflow`](https://www.youtube.com/watch?v=Z4l9Y6lVNLw)**. Instead of dragging 40 ComfyUI nodes by hand, you drop one portable Agent Skill (**[`SKILL.md`](./SKILL.md)**) into **Antigravity CLI (`agy`)**, **Claude Code**, or **Cursor**, and let your AI agent orchestrate **Seedream 5.5** + **Seedance 2.5 Draft** + open-source **SeedVR2 7B Sharp (`1080p`)** end-to-end over the official **Comfy Cloud MCP** server.
 
 All 5 reference sheets and both pre-wired ComfyUI workflow templates are included so you can **clone this repo, optionally customize any character, prop, location, or beat, and run the job yourself** — with your own rendered `480p` draft and `1080p` final `.mp4` landing directly in the project root for instant playback.
 
@@ -40,8 +40,8 @@ All 5 reference sheets and both pre-wired ComfyUI workflow templates are include
 ### 3. Run [`SKILL.md`](./SKILL.md) in Your CLI Agent
 1. Clone this repository and pass `@SKILL.md` to your CLI agent (or drop `SKILL.md` into your agent's skills folder).
 2. On Turn 1, the agent verifies your Comfy Cloud MCP connection and lets you pick:
-   - **Mode A — Run Demo (Fastest / As-Is):** Use the included starter sheets in `characters/`, `props/`, `setting/`, and `storyboard/` untouched and render your own `480p` draft + `1080p` final directly into the project root.
-   - **Mode B — Remix (Customize or Build From Scratch):** Tell the agent which element(s) you want to alter (character, prop, setting, or storyboard beats) — or edit the **`User Variables`** YAML block at the top of [`SKILL.md`](./SKILL.md) to generate an all-new 4-pillar scene from zero.
+   - **Mode A — Run Demo (Fastest / As-Is):** Use the included starter sheets in `characters/`, `props/`, `setting/`, and `storyboard/` untouched and render your own `480p` draft + `1080p` final directly into the project root (or any folder you choose).
+   - **Mode B — Remix (100% Conversational — Tweak or Build From Scratch):** Talk to the agent in plain English to tweak or swap any character, prop, setting, or storyboard beat while reusing untouched sheets — or pitch a brand-new story and let the agent guide you through building every asset from scratch (no manual YAML editing required, though power users can still edit `User Variables` in [`SKILL.md`](./SKILL.md) directly).
 3. The agent drafts every `Key: Value` prompt, JSON payload, and live credit quote, and waits for your explicit **`confirm`** before spending a single credit.
 
 ---
@@ -125,5 +125,5 @@ Pulled directly from Comfy Cloud's `get_billing_activity` ledger (`~211 credits 
 
 ## Links & Disclosure
 - **Workflow Hub & Guides:** [mrpygmalion.onrender.com](https://mrpygmalion.onrender.com)
-- **YouTube:** `@MrPygmalion`
+- **YouTube Walkthrough:** [Comfy Cloud MCP + Seedance 2.5: AI Cinematic Workflow (`@MrPygmalion`)](https://www.youtube.com/watch?v=Z4l9Y6lVNLw)
 - **FTC Disclosure:** Links to Comfy Cloud in this repository and accompanying videos may be affiliate links, meaning MrPygmalion may earn a commission on qualifying signups at no additional cost to you.
